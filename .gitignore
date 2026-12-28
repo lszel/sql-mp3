@@ -1,2 +1,35 @@
 *.mp3
 *.wav
+
+# Local media, exports and embedded metadata
+/mp3/*
+!/mp3/SOURCES.md
+*.flac
+*.ogg
+*.m4a
+*.aac
+*.wma
+*.pcm
+*.raw
+
+# Local settings, credentials and database exports
+.env
+.env.*
+*.env
+.secrets/
+secrets/
+.aws/
+.ssh/
+.pgpass
+pgpass.conf
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+*.dump
+*.backup
+*.log
+*.tmp
