@@ -2,9 +2,7 @@
 
 English | [Magyar](README.hu.md)
 
-![SQLAmp playing Für Elise with a moving spectrum, clock and position bar](winamp/sqlamp.gif)
-
-[Still image](winamp/sqlamp.svg)
+![PostgreSQL plays MP3?! A blue elephant wearing headphones listens to SQLAmp.](assets/headline.png)
 
 ![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
 ![Decoder SQL + PL/pgSQL](https://img.shields.io/badge/Decoder-SQL_%2B_PL%2FpgSQL-orange)
@@ -14,7 +12,7 @@ English | [Magyar](README.hu.md)
 
 **What does a database sound like when it plays Beethoven?**
 
-At 00:42 in *Für Elise*, PostgreSQL is doing two jobs. It turns compressed MP3 frames into 16-bit audio and measures the frequencies in that audio to draw the bars you see above. The image comes from the same SQL function that draws the player in your terminal.
+PostgreSQL turns compressed MP3 frames into 16-bit audio. It also measures the frequencies in those samples to draw a live spectrum in your terminal.
 
 I borrowed the playback idea from [SQL MIDI](https://github.com/lszel/sql-midi) and the terminal animation technique from [SQL Animator](https://github.com/lszel/sql-animator). The MP3 decoder runs entirely in **SQL and PL/pgSQL** on stock PostgreSQL 17. No extensions or external audio codecs are required.
 
@@ -37,6 +35,12 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\play-mp3.ps1 ".\
 ```
 
 [play-mp3.ps1](play-mp3.ps1) defaults to a five-second preview. Set `-LimitMs 0` for the whole track. `-Workers` accepts 1–16 PostgreSQL connections and defaults to 8. WAV export renders the entire requested section before playback and refuses to overwrite a file.
+
+## SQLAmp in action
+
+![SQLAmp playing Für Elise with a moving spectrum, clock and position bar](winamp/sqlamp.gif)
+
+Eight seconds of *Für Elise*, starting at 00:42. PostgreSQL generated all 80 frames of this silent GIF. [Still image](winamp/sqlamp.svg)
 
 ## What actually runs inside PostgreSQL?
 

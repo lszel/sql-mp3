@@ -2,9 +2,7 @@
 
 [English](README.md) | Magyar
 
-![Az SQLAmp a Für Elise lejátszása közben, mozgó spektrummal, órával és pozíciójelzővel](winamp/sqlamp.gif)
-
-[Állókép](winamp/sqlamp.svg)
+![A PostgreSQL MP3-at játszik? A kék elefánt fejhallgatóval hallgatja az SQLAmpot.](assets/headline.png)
 
 ![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
 ![Decoder SQL + PL/pgSQL](https://img.shields.io/badge/Decoder-SQL_%2B_PL%2FpgSQL-orange)
@@ -14,7 +12,7 @@
 
 **Hogy szól Beethoven, ha egy adatbázis játssza?**
 
-A *Für Elise* 42. másodpercénél a PostgreSQL éppen két dolgon dolgozik. Az MP3 tömörített kereteiből 16 bites hangmintákat állít elő, közben megméri az egyes frekvenciák erősségét, és megrajzolja a fenti oszlopokat. A kép ugyanazzal az SQL-függvénnyel készült, amelyik a terminálban rajzolja a lejátszót.
+A PostgreSQL az MP3 tömörített kereteiből 16 bites hangmintákat állít elő. Ezekből méri az egyes frekvenciák erősségét is, hogy lejátszás közben kirajzolja a spektrumot a terminálban.
 
 A lejátszás ötletét az [SQL MIDI](https://github.com/lszel/sql-midi), a terminálanimáció időzítését az [SQL Animator](https://github.com/lszel/sql-animator) projektből vettem át. A teljes MP3-dekóder **SQL-ben és PL/pgSQL-ben** fut. Elég hozzá az alap PostgreSQL 17, külön bővítmény vagy külső audiokodek nélkül.
 
@@ -37,6 +35,12 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\play-mp3.ps1 ".\
 ```
 
 A [play-mp3.ps1](play-mp3.ps1) alapból öt másodpercet játszik le. A teljes számhoz add meg a `-LimitMs 0` kapcsolót. A `-Workers` 1–16 PostgreSQL-kapcsolatot enged, az alapérték 8. WAV-mentéskor a lejátszás csak a kért rész elkészülte után indul. A program meglévő fájlt nem ír felül.
+
+## SQLAmp működés közben
+
+![Az SQLAmp a Für Elise lejátszása közben, mozgó spektrummal, órával és pozíciójelzővel](winamp/sqlamp.gif)
+
+Nyolc másodperc a *Für Elise* lejátszásából, 00:42-től. A néma GIF mind a 80 képkockáját a PostgreSQL állította elő. [Állókép](winamp/sqlamp.svg)
 
 ## Mi történik az adatbázisban?
 
