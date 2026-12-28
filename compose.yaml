@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: mp3
+      POSTGRES_PASSWORD_FILE: /proc/sys/kernel/random/uuid
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./sql:/mp3/sql:ro
+      - ./tests:/mp3/tests:ro
+      - ./examples:/mp3/examples:ro
+      - ./mp3:/mp3/mp3:ro
+      - ./sql/init.psql:/docker-entrypoint-initdb.d/mp3.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "mp3"]
+      interval: 2s
+      retries: 45
+volumes:
+  data:
